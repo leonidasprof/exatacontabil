@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exata Contábil | Identidade Visual</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #020817; 
+            --secondary-bg: #0f172a;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.4);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass: rgba(30, 41, 59, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            background-image: 
+                radial-gradient(circle at 0% 0%, #1e293b 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, #0f172a 0%, transparent 40%);
+            background-attachment: fixed;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--primary-bg); }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        header {
+            text-align: center;
+            padding: 100px 20px 40px;
+            position: relative;
+        }
+
+        .logo-area {
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.8rem, 8vw, 4.5rem);
+            font-weight: 800;
+            background: linear-gradient(to bottom, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -3px;
+            margin-bottom: 5px;
+        }
+
+        .handle {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 6px;
+            opacity: 0.9;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .nav-container {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 6px;
+            border-radius: 100px;
+            border: 1px solid var(--glass-border);
+            gap: 5px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn {
+            padding: 12px 30px;
+            border: none;
+            background: transparent;
+            color: var(--text-dim);
+            border-radius: 100px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            color: white;
+        }
+
+        .nav-btn.active {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px 100px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 30px;
+            transition: all 0.6s ease;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #0f172a;
+            cursor: pointer;
+            aspect-ratio: 4 / 3;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(2, 8, 23, 0.9) 0%, transparent 60%);
+            opacity: 0.4;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 15px var(--accent-glow);
+        }
+
+        .gallery-item:hover::after {
+            opacity: 0.8;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .item-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 25px;
+            z-index: 5;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .item-info {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .item-category {
+            font-size: 0.7rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .img-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--secondary-bg);
+            color: #334155;
+            font-size: 0.8rem;
+            flex-direction: column;
+            gap: 15px;
+            border: 1px dashed rgba(255,255,255,0.05);
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 8, 23, 0.98);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            backdrop-filter: blur(20px);
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            max-width: 95%;
+            max-height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 0 100px rgba(0,0,0,0.8);
+            transform: scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            object-fit: contain;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            background: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        footer {
+            text-align: center;
+            padding: 80px 20px;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            color: white;
+            opacity: 0.6;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 20px var(--accent-glow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @media (max-width: 768px) {
+            header { padding-top: 80px; }
+            h1 { font-size: 2.8rem; letter-spacing: -1.5px; }
+            .container { padding: 0 20px 60px; }
+            .gallery-grid { grid-template-columns: 1fr; gap: 20px; }
+            .nav-btn { padding: 10px 20px; font-size: 0.75rem; }
+            .modal-content { max-height: 70vh; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <h1>Exata Contábil</h1>
+        <span class="handle">@prof.tenebroso</span>
+    </div>
+</header>
+
+<div class="nav-container">
+    <nav>
+        <button class="nav-btn active" onclick="filterGallery('ideia1', this)">Opção 1 EXATA</button>
+        <button class="nav-btn" onclick="filterGallery('ideia2', this)">Opção 2 EXATA</button>
+    </nav>
+</div>
+
+<main class="container">
+    <div class="gallery-grid" id="gallery">
+        <!-- JS render -->
+    </div>
+</main>
+
+<div class="modal" id="modal" onclick="closeModal()">
+    <div class="close-btn">&times;</div>
+    <img src="" alt="Preview" class="modal-content" id="modal-img" onclick="event.stopPropagation()">
+</div>
+
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m18 15-6-6-6 6"/>
+    </svg>
+</div>
+
+<footer>
+    <div class="footer-logo">EXATA CONTÁBIL</div>
+    <p style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px;">
+        Proposta de Identidade Visual &copy; 2026
+    </p>
+</footer>
+
+<script>
+    const data = {
+        ideia1: [
+            { src: 'Opção 1 exata/Screenshot_20260323-013953.Files do Google.png', title: 'Conceito Metalizado', category: 'Branding Core' },
+            { src: 'Opção 1 exata/1774239549294.png', title: 'Garrafa Térmica', category: 'Merchandising' },
+            { src: 'Opção 1 exata/1774241316266.png', title: 'Espaço Recepção', category: 'Ambiente' },
+            { src: 'Opção 1 exata/1774241467654.png', title: 'Caderno e Caneta', category: 'Papelaria' },
+            { src: 'Opção 1 exata/1774241485011.png', title: 'Pasta e Cartões', category: 'Identidade' },
+            { src: 'Opção 1 exata/1774241506590.png', title: 'Cartão de Acesso', category: 'Staff' },
+            { src: 'Opção 1 exata/1774241528883.png', title: 'Polo Institucional', category: 'Uniforme' }
+        ],
+        ideia2: [
+            { src: 'Opção 2 exata/1774222433829.png', title: 'Logótipo Principal 3D', category: 'Core Identity' },
+            { src: 'Opção 2 exata/1774237105791.png', title: 'Pasta e Cartão Executivo', category: 'Papelaria' },
+            { src: 'Opção 2 exata/1774238206335.png', title: 'Caderno Premium', category: 'Corporate Gifts' },
+            { src: 'Opção 2 exata/1774238251570.png', title: 'Escritório & Recepção', category: 'Ambiente' },
+            { src: 'Opção 2 exata/1774238422687.png', title: 'Polo Bordada', category: 'Uniforme' },
+            { src: 'Opção 2 exata/1774238966610.png', title: 'Identificação de Equipa', category: 'Staff' },
+            { src: 'Opção 2 exata/1774239108065.png', title: 'Setup e Workspace', category: 'Digital Identity' },
+            { src: 'Opção 2 exata/1774239638897.png', title: 'Garrafa Térmica Matte', category: 'Merchandising' }
+        ]
+    };
+
+    const gallery = document.getElementById('gallery');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const scrollTopBtn = document.getElementById('scrollTop');
+
+    function renderItems(key) {
+        gallery.style.opacity = '0';
+        gallery.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            gallery.innerHTML = '';
+            data[key].forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'gallery-item animate-in';
+                card.style.animationDelay = `${index * 0.08}s`;
+                
+                card.innerHTML = `
+                    <img src="${item.src}" alt="${item.title}" 
+                         loading="lazy"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    <div class="img-placeholder" style="display:none">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        <span style="letter-spacing: 2px; opacity: 0.5; font-size: 0.7rem">MEDIA_FILE_MISSING</span>
+                    </div>
+                    <div class="item-info">
+                        <div class="item-category">${item.category}</div>
+                        <div class="item-title">${item.title}</div>
+                    </div>
+                `;
+                
+                card.onclick = () => openModal(item.src);
+                gallery.appendChild(card);
+            });
+            gallery.style.opacity = '1';
+            gallery.style.transform = 'translateY(0)';
+        }, 400);
+    }
+
+    function filterGallery(key, btn) {
+        if (btn.classList.contains('active')) return;
+        
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        renderItems(key);
+    }
+
+    function openModal(src) {
+        modalImg.src = src;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+        setTimeout(() => { modalImg.src = ''; }, 400);
+    }
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+            scrollTopBtn.classList.add('visible');
+        } else {
+            scrollTopBtn.classList.remove('visible');
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+    });
+
+    window.onload = () => {
+        renderItems('ideia1');
+    };
+</script>
+
+</body>
+</html>
